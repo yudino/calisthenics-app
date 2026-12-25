@@ -332,7 +332,7 @@
 </div>
 
 <script>
-const APP_VERSION = 'v6 · 21 déc. 2026';
+const APP_VERSION = 'v8 · 22 déc. 2026';
 
 /* ============ EXERCICES ============ */
 const EX = {
@@ -341,7 +341,7 @@ const EX = {
   pompes_deficit:{ name:'Pompes en déficit (anneaux)', cat:'push', range:[6,15], start:8, tempo:'3-0-1', loadable:true,
     note:'Mains sur les anneaux bas : la poitrine descend sous les mains. Omoplates serrées et basses tout le long, ne laisse pas les épaules partir vers l’avant. Arrête juste avant de verrouiller les bras.', harder:'Ajoute du poids dans le sac.' },
   pompes_pieds:{ name:'Pompes pieds surélevés', cat:'push', range:[6,15], start:8, tempo:'2-0-1', loadable:true,
-    note:'Pieds sur une chaise ou le lit : cible le haut des pecs.', harder:'Pieds plus hauts, puis sac.' },
+    note:'Pieds sur une chaise basse : cible le haut des pecs. Omoplates serrées et basses, coudes à 45°. Pousse en direction du visage et serre la poitrine 1 s en haut.', harder:'Pieds plus hauts, puis sac.' },
   dips:{ name:'Dips aux anneaux', cat:'push', range:[4,15], start:6, tempo:'3-0-1', loadable:true,
     note:'Buste penché vers l’avant (environ 30°), coudes légèrement écartés, épaules basses. Descends jusqu’à sentir l’étirement des pecs, pas plus si l’épaule pince. Trop dur : pieds au sol pour t’aider.', harder:'Tourne les anneaux vers l’extérieur en haut, puis sac.' },
   tractions:{ name:'Tractions pronation', cat:'pull', range:[3,12], start:5, tempo:'2-0-2', loadable:true,
@@ -362,6 +362,8 @@ const EX = {
     note:'Dos contre le canapé, sac sur les hanches. Serre les fessiers 1 s en haut.', harder:'Ajoute du poids.' },
   ecartes:{ name:'Écartés aux anneaux (à genoux)', cat:'push', range:[8,15], start:8, tempo:'3-1-1', loadable:false,
     note:'À genoux, anneaux bas, bras presque tendus. Ouvre lentement jusqu’à l’étirement des pecs, pause 1 s, puis ramène les anneaux en serrant la poitrine. Si l’épaule tire, réduis l’amplitude.', harder:'Recule les genoux, puis passe sur les pieds.' },
+  face_pull:{ name:'Face pull à l’élastique', cat:'pull', range:[12,20], start:12, tempo:'2-1-2', loadable:false,
+    note:'Élastique accroché à hauteur du visage (barre ou poignée de porte). Tire vers le front en écartant les mains, coudes hauts, pouces vers l’arrière. Pause 1 s omoplates serrées.', harder:'Élastique plus fort ou recule d’un pas.' },
   sissy:{ name:'Sissy squat assisté (anneaux)', cat:'legs', range:[8,15], start:8, tempo:'3-0-1', loadable:false,
     note:'Tiens les anneaux, monte sur la pointe des pieds. Genoux vers l’avant, buste et bassin alignés en arrière. Les quadriceps travaillent sans charge sur le dos.', harder:'Moins d’aide des bras, puis pause 2 s en bas.' },
   pont_ischio:{ name:'Pont ischios pieds sur chaise', cat:'legs', range:[10,20], start:12, tempo:'2-1-2', loadable:true,
@@ -370,23 +372,23 @@ const EX = {
 
 /* ============ SÉANCES ============ */
 const SESSIONS = {
-  P:{ short:'Pecs', title:'Pecs', sub:'Le programme de la vidéo, ajusté pour que les pecs travaillent plus que les épaules',
+  P:{ short:'Pecs', title:'Pecs', sub:'Haut des pecs en premier, les dips sont dans la Full body',
     blocks:[
+      { rest:120, items:[['pompes_pieds',3]] },
       { rest:120, items:[['pompes_lestees',2]] },
       { rest:120, items:[['pompes_deficit',3]] },
-      { rest:120, items:[['ecartes',2]] },
-      { rest:120, items:[['dips',2]] }
+      { rest:120, items:[['ecartes',2]] }
     ]},
-  T:{ short:'Dos+Jambes', title:'Tirage et jambes', sub:'Dos en alternance avec les jambes, sans pecs',
+  T:{ short:'Dos+Jambes', title:'Tirage et jambes', sub:'Dos et arrière des épaules en alternance avec les jambes',
     blocks:[
       { rest:45, items:[['tractions',3],['sissy',3]] },
       { rest:45, items:[['ring_rows',3],['pont_ischio',3]] },
-      { rest:45, items:[['chinups',2],['mollets',2]] }
+      { rest:45, items:[['chinups',2],['face_pull',2],['mollets',2]] }
     ]},
   F:{ short:'Full', title:'Full body', sub:'Pecs avec jambes, puis dos avec mollets',
     blocks:[
-      { rest:45, items:[['pompes_lestees',3],['sissy',3]] },
-      { rest:45, items:[['dips',3],['pont_ischio',3]] },
+      { rest:45, items:[['dips',3],['sissy',3]] },
+      { rest:45, items:[['pompes_lestees',3],['pont_ischio',3]] },
       { rest:45, items:[['tractions',3],['mollets',2]] }
     ]},
   L:{ short:'Jambes', title:'Jambes', sub:'Cuisses, ischios, fessiers, mollets',
